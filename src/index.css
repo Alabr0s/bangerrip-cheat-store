@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-bg: #0c0d0f;
+  --color-card: #14161a;
+  --color-accent: #818cf8;
+  --color-accent-hover: #6366f1;
+  
+  --radius-soft: 2.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-gray-100 font-sans antialiased selection:bg-accent/30 selection:text-accent;
+  }
+}
+
+@layer components {
+  .soft-card {
+    @apply bg-card border border-white/5 rounded-[2.5rem] shadow-xl backdrop-blur-sm;
+  }
+  
+  .soft-glass {
+    @apply bg-white/5 border border-white/10 backdrop-blur-md rounded-[2.5rem];
+  }
+  
+  .soft-button {
+    @apply px-6 py-3 bg-accent hover:bg-accent-hover text-white font-medium rounded-full transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-accent/20;
+  }
+  
+  .soft-input {
+    @apply w-full px-5 py-3 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:border-accent/50 transition-all duration-300 placeholder:text-gray-500;
+  }
+  
+  .status-badge {
+    @apply flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+}
+
+/* Animated Blobs */
+.blob {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.15) 0%, transparent 70%);
+  filter: blur(80px);
+  z-index: -1;
+  animation: blob-float 20s infinite alternate;
+}
+
+@keyframes blob-float {
+  from { transform: translate(-10%, -10%) scale(1); }
+  to { transform: translate(10%, 10%) scale(1.1); }
+}

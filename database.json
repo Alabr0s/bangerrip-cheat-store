@@ -1,0 +1,53 @@
+{
+  "users": [
+    {
+      "id": "admin-001",
+      "username": "admin",
+      "email": "admin@gmail.com",
+      "password": "admin123",
+      "photoURL": "https://api.dicebear.com/7.x/avataaars/svg?seed=admin",
+      "displayName": "Admin User",
+      "role": "admin",
+      "isBanned": false,
+      "balance": 0,
+      "purchasedProducts": [],
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    }
+  ],
+  "products": [],
+  "licenses": [],
+  "reviews": [],
+  "tickets": [],
+  "ticketMessages": [],
+  "giveaways": [],
+  "cases": [],
+  "caseOpenings": [],
+  "transactions": [],
+  "apiKeys": [],
+  "settings": {
+    "siteName": "BANGER.RIP",
+    "accentColor": "#818cf8",
+    "licenseMask": "BANGER-XXXX-XXXX-XXXX-RIP",
+    "logoUrl": "",
+    "discordUrl": "",
+    "metaTitle": "Banger Rip - Premium Software Licenses",
+    "metaDescription": "Get your premium software licenses with secure payment",
+    "metaKeywords": "license, software, premium",
+    "heroTitleEn": "Welcome to Banger Rip",
+    "heroTitleTr": "Lisans Mağazasına Hoş Geldiniz",
+    "heroSubtitleEn": "Get your premium licenses with secure payment",
+    "heroSubtitleTr": "Güvenli ödeme ile premium lisanslarınızı alın",
+    "primaryColor": "#818cf8",
+    "secondaryColor": "#6366f1",
+    "backgroundColor": "#0f1117",
+    "cardColor": "#14161a",
+    "paymentProvider": "paytr",
+    "paytrMerchantId": "123456",
+    "paytrMerchantKey": "123123",
+    "paytrMerchantSalt": "123123",
+    "apiSecretKey": "1234567",
+    "apiMethod": "GET",
+    "bannedHwids": [],
+    "bannedKeys": []
+  }
+}

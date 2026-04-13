@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - BANGER.RIP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0c0d0f 0%, #1a1b1f 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            color: #9ca3af;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #9ca3af;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #818cf8;
+            box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.1);
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(129, 140, 248, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .response {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        
+        .success {
+            border-color: rgba(34, 197, 94, 0.3);
+            background: rgba(34, 197, 94, 0.1);
+        }
+        
+        .error {
+            border-color: rgba(239, 68, 68, 0.3);
+            background: rgba(239, 68, 68, 0.1);
+        }
+        
+        .info {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            font-size: 0.875rem;
+            color: #93c5fd;
+        }
+        
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔑 API Test</h1>
+        <p class="subtitle">Test your BANGER.RIP API integration</p>
+        
+        <div class="info">
+            <strong>ℹ️ How to use:</strong><br>
+            1. Purchase a product or create a license from Admin Panel<br>
+            2. Go to "My Licenses" page and copy your license key<br>
+            3. Go to Admin Panel → API Keys and copy the API secret key<br>
+            4. Fill in the form below and test!
+        </div>
+        
+        <div class="card">
+            <form id="apiForm">
+                <div class="form-group">
+                    <label for="key">License Key (from My Licenses)</label>
+                    <input type="text" id="key" placeholder="BANGER-XXXX-XXXX-RIP" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hwid">HWID (Hardware ID)</label>
+                    <input type="text" id="hwid" placeholder="Your hardware ID" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="procid">Product ID</label>
+                    <input type="text" id="procid" placeholder="Product ID from admin panel" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="apiscreet">API Secret Key</label>
+                    <input type="text" id="apiscreet" placeholder="API secret from settings" required>
+                </div>
+                
+                <button type="submit">🚀 Test API</button>
+            </form>
+            
+            <div id="response"></div>
+        </div>
+        
+        <div class="card">
+            <h3 style="margin-bottom: 16px; color: #818cf8;">📖 API Documentation</h3>
+            <p style="color: #9ca3af; margin-bottom: 16px;">
+                Use this endpoint to verify purchased license keys:
+            </p>
+            <code style="display: block; padding: 12px; background: rgba(0,0,0,0.3); border-radius: 8px; overflow-x: auto;">
+                http://localhost:3000/api/v1?key=LICENSE_KEY&hwid=HWID&procid=PRODUCT_ID&apiscreet=SECRET
+            </code>
+            <p style="color: #9ca3af; margin-top: 16px; font-size: 0.875rem;">
+                <strong>How it works:</strong><br>
+                • Users purchase products and receive license keys<br>
+                • They use these keys in their applications<br>
+                • First use binds the key to their HWID<br>
+                • Subsequent uses verify HWID match<br>
+                • Returns remaining time and user info
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('apiForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const key = document.getElementById('key').value;
+            const hwid = document.getElementById('hwid').value;
+            const procid = document.getElementById('procid').value;
+            const apiscreet = document.getElementById('apiscreet').value;
+            
+            const responseDiv = document.getElementById('response');
+            responseDiv.textContent = 'Testing...';
+            responseDiv.className = 'response';
+            
+            try {
+                // Use the exposed API
+                if (window.opener && window.opener.BANGER_API) {
+                    const result = window.opener.BANGER_API.verify(key, hwid, procid, apiscreet);
+                    
+                    responseDiv.textContent = JSON.stringify(result, null, 2);
+                    responseDiv.className = result.success ? 'response success' : 'response error';
+                } else {
+                    // Fallback: try to access from parent window
+                    if (window.parent && window.parent.BANGER_API) {
+                        const result = window.parent.BANGER_API.verify(key, hwid, procid, apiscreet);
+                        
+                        responseDiv.textContent = JSON.stringify(result, null, 2);
+                        responseDiv.className = result.success ? 'response success' : 'response error';
+                    } else {
+                        responseDiv.textContent = 'Error: API not accessible. Please open this page from the main application.';
+                        responseDiv.className = 'response error';
+                    }
+                }
+            } catch (error) {
+                responseDiv.textContent = 'Error: ' + error.message;
+                responseDiv.className = 'response error';
+            }
+        });
+    </script>
+</body>
+</html>
